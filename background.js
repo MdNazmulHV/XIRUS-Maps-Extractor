@@ -11,7 +11,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 chrome.action.onClicked.addListener((tab) => {
-  if (tab.url && tab.url.includes("google.com")) {
+  let host = "";
+  try { host = new URL(tab.url).hostname; } catch (e) { host = ""; }
+  if (host === "google.com" || host.endsWith(".google.com")) {
     chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: runXirusEngine
@@ -79,6 +81,7 @@ function runXirusEngine() {
     const wantsPhotos = localStorage.getItem('xirus_opt_photos') !== 'false';
     const wantsVideos = localStorage.getItem('xirus_opt_videos') !== 'false';
 
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     ui.innerHTML = `
     <div id="xirus-drag" style="padding:14px 18px; background:linear-gradient(90deg, rgba(0,242,254,0.1) 0%, rgba(0,0,0,0) 100%); border-bottom:1px solid rgba(255,255,255,0.05); cursor:grab; display:flex; justify-content:space-between; align-items:center;">
     <span style="font-weight:800; letter-spacing:2px; color:#00f2fe; font-size:12px;">XIRUS <span style="color:#fff;">PRO</span></span>
@@ -90,25 +93,25 @@ function runXirusEngine() {
     <div style="padding:18px;">
     <div style="margin-bottom:14px;">
     <label style="font-size:10px; font-weight:700; display:block; margin-bottom:6px; color:#8e8e93; letter-spacing:0.5px;">PROJECT DIRECTORY</label>
-    <input id="xirus-folder" class="xirus-input" type="text" value="${savedFolder}">
+    <input id="xirus-folder" class="xirus-input" type="text" value="${escapeHtml(savedFolder)}">
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
     <div>
     <label style="font-size:10px; font-weight:700; display:block; margin-bottom:6px; color:#8e8e93; letter-spacing:0.5px;">MAX ASSETS</label>
-    <input id="xirus-limit" class="xirus-input" type="number" value="${savedLimit}">
+    <input id="xirus-limit" class="xirus-input" type="number" value="${escapeHtml(savedLimit)}">
     </div>
     <div>
     <label style="font-size:10px; font-weight:700; display:block; margin-bottom:6px; color:#8e8e93; letter-spacing:0.5px;">MIN SIZE (KB)</label>
-    <input id="xirus-size" class="xirus-input" type="number" value="${savedSize}">
+    <input id="xirus-size" class="xirus-input" type="number" value="${escapeHtml(savedSize)}">
     </div>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; padding:12px; background:rgba(0,0,0,0.2); border-radius:8px; border:1px solid rgba(255,255,255,0.03);">
     <div style="display:flex; align-items:center; gap:8px;">
-    <label class="xirus-switch"><input type="checkbox" id="xirus-opt-photos" ${wantsPhotos ? 'checked' : ''}><span class="xirus-slider"></span></label>
+    <label class="xirus-switch"><input type="checkbox" id="xirus-opt-photos" ${escapeHtml(wantsPhotos ? 'checked' : '')}><span class="xirus-slider"></span></label>
     <span style="font-size:11px; font-weight:600; color:#ccc;">Photos</span>
     </div>
     <div style="display:flex; align-items:center; gap:8px;">
-    <label class="xirus-switch"><input type="checkbox" id="xirus-opt-videos" ${wantsVideos ? 'checked' : ''}><span class="xirus-slider"></span></label>
+    <label class="xirus-switch"><input type="checkbox" id="xirus-opt-videos" ${escapeHtml(wantsVideos ? 'checked' : '')}><span class="xirus-slider"></span></label>
     <span style="font-size:11px; font-weight:600; color:#ccc;">HD Videos</span>
     </div>
     </div>
