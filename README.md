@@ -16,6 +16,14 @@
 
 </div>
 
+## Contents
+
+- [Install](#install)
+- [Support](#support)
+- [Security](#security)
+-  [বাংলায়](#বাংলায়)
+
+  
 ## 📌 Executive Overview
 
 **XIRUS Maps Extractor PRO** is an enterprise-grade Chromium automation extension architected to harvest uncompressed, raw source media assets directly from Google Maps cluster endpoints. Built upon pure asynchronous JavaScript and Chromium Manifest V3 primitives, it completely bypasses client-side compression algorithms without intercepting or harvesting user credentials.
