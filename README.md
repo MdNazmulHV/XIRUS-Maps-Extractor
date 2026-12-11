@@ -100,3 +100,7 @@ Distributed under the **MIT License**. Open-source, permissive, and commercially
 
 Code scanning runs with CodeQL on every push to main. Report a problem privately, see SECURITY.md.
 
+
+## বাংলায়
+
+আমি মো. নাজমুল হাসান ভূঁইয়া, টাঙ্গাইল থেকে। MBSTU তে BBA Management পড়ছি। AI দিয়ে vibe coding করে মানুষের কাজে লাগে এমন টুল আর ওয়েবসাইট বানাই।
