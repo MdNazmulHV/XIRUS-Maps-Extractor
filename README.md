@@ -95,3 +95,8 @@ Load the repository folder directly via `chrome://extensions/` with Developer Mo
 ## 📄 License & Attribution
 
 Distributed under the **MIT License**. Open-source, permissive, and commercially viable. See [LICENSE](LICENSE) for complete terms.
+
+## Security
+
+Code scanning runs with CodeQL on every push to main. Report a problem privately, see SECURITY.md.
+
